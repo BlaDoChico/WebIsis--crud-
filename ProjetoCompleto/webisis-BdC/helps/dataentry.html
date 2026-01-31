@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<title>Ajuda a entrada de dados | WebISIS [QAPLA]</title>
+	<meta charset="ISO-8859-1">
+	<link rel="shortcut icon" href="css/fqapla.ico" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0" />
+		<!-- Meta tags para fins de SEO -->
+	<meta name="robots" content="noindex, nofollow" />
+	<meta name="author" content="QAPLA Comércio e Serviços de Informática Ltda-ME" />
+	<meta name="keywords" content="Editor de bases, CDS/ISIS, Bases de dados textuais" />
+	<meta name="description" content="Sistema Web (64 bits) para manutenção de dados em bases CDS/ISIS" />
+	<!-- https://www.youtube.com/watch?v=RzctM_ZXWAo -->
+	<!-- Para uso da nova versão do fontAwesome -->
+	<script src="https://kit.fontawesome.com/580c932869.js" crossorigin="anonymous"></script>
+	<!-- Carrega font especifica a ser utilizada -->
+	<link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="/css/estilo.css" />
+</head>
+
+<body>
+	<h1>WebISIS - Administração de dados de Bases CDS/ISIS</h1>
+	<h2>Entrada de dados</h2>
+	<ul>
+		<li>Campos de entrada de dados</li>
+		<li>
+			<ol>
+				<li>Campos não repetitivos</li>
+				<li>Campos repetitivos</li>
+				<li>Campos com variação controlada</li>
+				<ul>
+					<li>Campo de entrada singular</li>
+					<li>Campos de entrada múltipla</li>
+				</ul>
+				<li>Campos de data</li>
+			</ol>
+		</li>
+		<li>Botões de ação</li>
+		<li>
+			<ol>
+				<li>Ir para</li>
+				<li>Salvar</li>
+				<li>Eliminar</li>
+				<li>"primeiro registro"</li>
+				<li>"registro anterior"</li>
+				<li>"registro posterior"</li>
+				<li>"último registrpo</li>
+				<li>procurar</li>
+			</ol>
+		</li>
+		<li>Campos de controle</li>
+		<li>
+			<ol>
+				<li>Número de registro</li>
+				<li>expressão boliana de busca</li>
+			</ol>
+		</li>
+	</ul>
+		
+	<h3>Campos não repetitivos</h3>
+	<p>O preenchimento de campos não repetitivos é efetuado colocando foco no campo a ser preenchido e digitando normalmente o seu conteúdo, passando-se ao próximo campo quando de seu término.</p>
+	<p>Não é válido teclar &lt;ENTER&gt; neste tipo de campo.<br>
+	Não é admitido teclar &lt;TAB&gt; neste campo, sobpena de mudar o foco para o próximo campo de entrada de dados.</p>
+	<h3>Campos repetitivos</h3>
+	<p>O preenchimento de campos repetitivos é efetuado colocanco foco no campo a ser preenchido e digitando normalmente o seu conteúdo, passando-se ao próximo campo quando de seu término.</p>
+	<p>Teclando-se &lt;ENTER&gt; delimita-se uma nova ocorrência de dados no campo.<br>
+	Não é admitido teclar &lt;TAB&gt; neste campo, sobpena de mudar o foco para o próximo campo de entrada de dados.</p>
+	<h3>Campos com variação controlada</h3>
+	<h4>Campos de entrada singular</h4>
+	<p>Este tipo de campo é caracterizado pelo uso de duas ferramentas de entrada de dados: Botões de rádio; e Lista de seleção simples</p>
+	<h4>Campos de entrada múltipla</h4>
+	<p>Este tipo de campo é caracterizado pelo uso de duas ferramentas de entrada de dados: Caixas de seleção; e Lista de seleção múltipla.</p>
+	<h3>Campos de data</h3>
+	<p>Este tipo de campo é caracterizados po disponibilizar um mini-calendário para seleção de data<p>
+	<h3>Botão "Ir para"</h3>
+	<p>Este é o botão com foco em situação de &lt;ENTER&gt; deslocando para o registro cujo número é indicado no campo de número do registro.</p>
+	<h3>Botão "Salvar"</h3>
+	<p>Premer este botão faz gravar toda informação dos campos mostrada em tela na base de dados.</p>
+	<h3>Botão "Eliminar"</h3>
+	<p>Premer este botão marca o registro apontado no campo número do registro cmo lógicamente apagado.</p>
+	<h3>Botão "primeiro registro"</h3>
+	<p>Premer este botão desloca para o primeiro registro da base de dados.</p>
+	<h3>Botão "registro anterior"</h3>
+	<p>Premer este registro faz retroceder para o registro imediatamente anterior caso exista um</p>
+	<h3>Botão "registro posterior"</h3>
+	<p>Premer este registro faz avançar para o registro imediatamente posterior caso exista um</p>
+	<h3>Botão "último registrro"</h3>
+	<p>Premer este botão desloca para o último registro gravado da base de dados.</p>
+	<h3>Botão "procurar"</h3>
+	<p>Premer este botão dispara uma buca na base de dados segundo a expressão rpesente no campo expressão boliana de busca</p>
+	<h3>Campo de número do registro</h3>
+	<p>Digitando o número de um registro existe e teclando &lg;tENTER&gt; ou premendo o botão "Ir para" desloca-se parao registro aí indicado.<br>
+	Deixando-se o campo vazio, ou digitando 0, ou digitando "New" ao premer o botão "Salvar" cria-se um novo último registro na base de dados.</p>
+	<h3>Campo de expressão boliana de busca</h3>
+	<p>Assentando-se aqui uma expressão boliana é possíve efetuar buscas relativamente complexas na base de dados. As regras de busca boliana do Isis são válidas aqui, no entanto o processamento é simplificado e assim a sintaxe deve ser correta sib pena de não realizar-se a busca desejada.</p>
+</body>
+</html>

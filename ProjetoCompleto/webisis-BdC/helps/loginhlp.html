@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<title>Ajuda a autenticação | WebISIS [QAPLA]</title>
+	<meta charset="ISO-8859-1">
+	<link rel="shortcut icon" href="/images/fqapla.ico" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0" />
+		<!-- Meta tags para fins de SEO -->
+	<meta name="robots" content="noindex, nofollow" />
+	<meta name="author" content="QAPLA Comércio e Serviços de Informática Ltda-ME" />
+	<meta name="keywords" content="Editor de bases, CDS/ISIS, Bases de dados textuais" />
+	<meta name="description" content="Sistema Web (64 bits) para manutenção de dados em bases CDS/ISIS" />
+	<!-- https://www.youtube.com/watch?v=RzctM_ZXWAo -->
+	<!-- Para uso da nova versão do fontAwesome -->
+	<script src="https://kit.fontawesome.com/580c932869.js" crossorigin="anonymous"></script>
+	<!-- Carrega font especifica a ser utilizada -->
+	<link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="/css/estilos.css" />
+	<style type="text/css">
+		body { margin: 5px auto; width: 800px;  }
+		body { font-family: sans-serif; }
+
+		h1, h2, h3 { text-align: center; }
+
+		fieldset { margin-top: 15px; }
+
+		.data { font-family: "courier new", monospace; font-size: 13px;}
+
+		@media screen and (max-width: 990px) {
+ 			body {
+    			width: 570px;
+  			}
+		}
+
+		@media screen and (max-width: 600px) {
+ 			body {
+    			width: 470px;
+  			}
+		}
+	</style>
+</head>
+
+<body>
+	<h1>WebISIS - Administração de dados de Bases CDS/ISIS</h1>
+	<h2>Autenticação de usuário</h2>
+	<ul>
+		<li>A autenticação de usuário</li>
+		<li>Formulário de autenticação</li>
+		<ul>
+			<li>Campo Nome</li>
+			<li>Campo Senha</li>
+			<li>Botão Logar</li>
+			<li>Link sys_admin</li>
+		</ul>
+		<li>Técnicas de indexação</li>
+		<ul>
+			<li>Técnica 0 - Campo todo</li>
+			<li>Técnica 1 - Subcampo todo</li>
+			<li>Técnica 2 - Termos delimitados por menor e maior</li>
+			<li>Técnica 3 - Termos delimitados por barras</li>
+			<li>Técnica 4 - palavra a palavra</li>
+			<li>Técnica 5 - Idem à técnica 1 porém com prefixo</li>
+			<li>Técnica 6 - Idem à técnica 2 porém com prefixo</li>
+			<li>Técnica 7 - Idem à técnica 3 porém com prefixo</li>
+			<li>Técnica 8 - Idem à técnica 4 porém com prefixo</li>
+		</ul>
+	</ul>
+		
+	<h3>A autenticação de usuário</h3>
+		<p>A autenticação de usuário é usada para restringir o acesso ao sistema de entrada e manutenção de dados apenas a usuários autorizados a efetuar tais operações.</p>
+		<p>Uma vez autenticado o usuário tem acesso a tudo quanto seu nível de acesso o permitir, além de ser automáticamente criada uma entrada com seu username e data da operação ao salvar todo e qualquer registro, com ou sem alteração.</p>
+		<p>Uma vez autenticado o usuário, em caso de inatividade do sistema, tal autenticação é válida por 180 mnutos (tempo configurável), e transcorrido esse tempo de atividade a primeira mudança de página, leva o fluxo de operação de volta ao formulário de autenticação.</p>
+		<p><strong>Situações anômalas</strong></p>
+		<p>No caso de fornecimento de username (ou e-mail) desconhecido do sistema, uma tela de sinalização e alerta de tal condição é mostrada e oferecido um botão para retornar ao formulário de autenticação. Alternativamente pode ser digitada a combinação de teclas &lt;ALT&gt;-L para efetuar o mesmo retorno ao formulário, ou ainda por decurso de tempo (5 segundos) ocorre a volta automática ao mesmo formulário de autenticação.</p>
+		<p>No caso de fornecimento de senha errada, uma tela de sinalização e alerta de tal condição é mostrada e oferecidos dois botões, um para retorno ao formulário de autenticação e outro para a alteração da senha, suprindo, assim, um mecanismo de "recuperação de senha", ou para forçar a troca da senha por parte do próprio usuário sem necessidade de intervenção do administrador do sistema.</p>
+		<p><strong>Observação:</strong></p>
+		<p>Quando no modo "demo", ao invés de existir o link sys_admin, haverá o link "vá para o cadastro rápido"</p>
+		<p>
+	<fieldset><legend><strong>Formulário de autenticação</strong></legend>
+		<p>Este formulário é o ponto de partida do sistema de entrada de dados, além de ser sua página inicial antes de algum usuário se logar, ou após 180 minutos (tempo configurável) de inatividade do sistema.</p>
+		<p>Todos os campos do formulário de autenticação são sensíveis à maiúsculas e minúsculas.</p>
+		<h4>Campo Nome</h4>
+		<p>O user name pode ser usado aqui como identificador do usuário em processo de login, ou, opcionalmente, pode-se usar o e-mail do usuário cadastrado no sistema, o qual levará à recuperação do username no banco de dados de usuários.</p>
+		<h4>Campo Senha</h4>
+		<p>A senha cadastrada no sistema deve ser suprida na exata forma que foi cadastrada e não será apresentada em tela, substituindo-se cada caractere digitado por um bullet de forma a impedir a determinação da senha pela observação da tela por terceiros.</p>
+		<h4>Botão Logar</h4>
+		<p>Ao premer este botão o sistema dispara a conferência de autenticidade do usuário.</p>
+		<h4>Link sys_admin</h4>
+		<p>Caso o usuário não possua cadastro junto ao banco de dados de usuários, este link o conduz a um e-mail onde se pode requerer ao administrador do sistema seu devido cadastramento.</p>
+		<h4>vá para o cadastro rápido *</h4>
+		<p>Se em modo de demonstraçao e o visitante ainda não possua um username cadastrado, para efetuar o login e conhecer o funcionamento do WebISIS, acedendo a este link ele poderá efetuar um autocadastramento minimalista, para poder explorar a aplicação.</p>
+		<h6>* exclusivamente em modo demonstração</h6>
+	</fieldset>
+	<fieldset><legend><strong>Cadastro Rápido</strong></legend>
+		<p>Este formulário é onde um visitante pode efetuar o seu próprio cadastramento para efetuar o login na aplicação. Ele só está disponível no modo demonstração do sistema de entrada de dados.</p>
+		<p>Todos os campos do formulário de autenticação são sensíveis à maiúsculas e minúsculas.</p>
+		<h4>Campo Nome</h4>
+		<p>Um username escolhido pelo visitante pode ser declarado aqui e será usado como identificador do usuário quando em processo de login, o qual levará à recuperação de dados básicos do username no banco de dados de usuários.</p>
+		<h4>Campo Senha</h4>
+		<p>A senha escolhida pelo visitante deve ser escrita aqui e deve ser suprida na exata forma que foi cadastrada ao efetuar o login. A senha não será apresentada em tela, substituindo-se cada caractere digitado por um bullet de forma a impedir a visualização da senha pela observação da tela por terceiros.</p>
+		<h4>Campo e-mail</h4>
+		<p>Este campo obrigatório deve ser preenchido pelo visitante com seu endereço de e-mail que poderá ser usado pelo administrador do sistemas para contactá-lo em caso de necessidade.</p>
+		<h4>Botão Cadastrar</h4>
+		<p>Ao premer este botão o sistema grava no banco de dados de usuários os dados informados, a menos que o username já exista no banco de dados, situação em que o formulário é reapresentado ao visitante.</p>
+		<h4>seguir para login!</h4>
+		<p>Se o visitante desistir de efetuar o cadastramento de um username, senha e e-mail, por meio deste link ele pode retornar ao formulário de atenticação  de usuário.</p>
+		<h4 align="center">ATENÇÃO</h4>
+		<p>Como em nome da simplicidade este formulário não tem a confirmação de senha informada, é de extrema importância que a senha seja fornecida com o máximo de atenção para que não haja engano na senha o que pode posteriormente inviabilizar o uso do username cadastrado.</p>
+	</fieldset>
+	<fieldset><legend><strong>Verifcação de usuário</strong></legend>
+		<p>Este formulário existe para validar a identidade do usuário cadastrado no banco de dados de usuários, para os casos de esquecimento de senha, ou necessidade de troca da mesma. Tal validação é feita respondendo a "Pergunta Secreta" corretamente, caso contrário após uma sinalização de erro na validação o sistema retorna ao formulário de autenticação de usuário.</p>
+		<p>O campo de resposta deste formulário de validação é sensível à maiúsculas e minúsculas.</p>
+		<h4>Campo Sua resposta <i>username</i></h4>
+		<p>O usuário deve digitar aqui a resposta à pergunta secreta por ele mesmo informada/cadastrada, respeitando caracteres maiúsculos e minúsculos, sob pena de erro na varidação e aborto da operação de troca de senha.</p>
+		<h4>Botão Enviar resposta</h4>
+		<p>Ao premer este botão o sistema compara a resposta fornecida pelo usuário com a cadastrada no banco de dados. Em caso de acerto da resposta o sistema apresentará um formulário de alteração de cadastro do usuário e em caso de erro, como descrito anteriormente, é sinalizada a condição de erro e o formulário de autenticação de usuário é apresentado.</p>
+	</fieldset>
+	<fieldset><legend><strong>Formulário de cadastro</strong></legend>
+		<p>Este formulário é a ferramenta de autogestão que o usuário dispõe para alterar sua senha, e-mail, telefone, pergunta e resposta secretas.</p>
+		<p>Todos os campos do formulário de cadastro são obrigatórios e sensíveis à maiúsculas e minúsculas.</p>
+		<h4>Aviso de username</h4>
+		<p>Aqui é mostrado qual o username que está tendo seus dados administrados.</p>
+		<h4>Campo Senha</h4>
+		<p>Uma senha deve ser informada aqui para ser cadastrada no banco de dados de usuários do sistema. A senha não será apresentada em tela, substituindo-se cada caractere digitado por um bullet de forma a impedir a determinação da senha pela observação da tela por terceiros.</p>
+		<h4>Campo Confirme a senha</h4>
+		<p>A senha informada no campo anterior deve ser exatamente reproduzida neste campo para efeito de confirmação e minimização de enganos quanto à senha fornecida. A senha não será apresentada em tela, substituindo-se cada caractere digitado por um bullet de forma a impedir a determinação da senha pela observação da tela por terceiros.</p>
+		<h4>Campo E-mail</h4>
+		<p>O e-mail do usuário deve ser indicado aqui e poderá ser usado como forma de identificação do usuário no momento do login, além de servir como um possível canal de comunicação do administrador do sistema com o usuário em caso de necessidade.</p>
+		<h4>Campo Fone</h4>
+		<p>Como outro possível canal de contato, um número telefônico deve ser informado aqui, seja fixo ou móvel.</p>
+		<h4>Campo Pergunta secreta</h4>
+		<p>Aqui o usuário pode alterar a pergunta secreta, que somente ele responderia corretamente, para efeito de verificação de identidade em caso de perda da senha de acesso.</p>
+		<h4>Campo Resposta secreta</h4>
+		<p>A resposta à pergunta cadastrada acima deve ser acentada aqui, para efeito de conferência em caso de necessidade da pergunta secreta.</p>
+		<h4>Botão Cadastrar</h4>
+		<p>Ao premer este botão o sistema dispara a atualização do cadastro do usuário no banco de dados de usuários do sistema.</p>
+		<h4 align="center">ATENÇÃO</h4>
+		<p>Em caso de divergência entre as senhas fornecidas este formulário é reapresentado ao usuário, não havendo previsão sistêmica de abortar esta sequência de operação.</p>
+	</fieldset>
+	<fieldset><legend><strong>Generalidades</strong></legend>
+		<p>Há telas de sinalização entre os formulários informando o resultado de operações, quando cabível.</p>
+		<p>As telas de sinalização não são estados estáveis da aplicação sendo temporizadas, levando a ações/opções padrão do sistema.</p>
+		<p>Exceção feita à tela de sinalização de erro de conexão que exige intervenção humana.</p>
+		<p>A duração da temporização é configuravél, no arquivo "webisis.ini.php" </p>
+		<p>Diversos links existêntes nas telas do processo de login e mudança de senha apresentam caracteres entre colchetes (<strong>[ ]</strong>). Tais caracteres quando combinados com a tecla &lt;ALT&gt; funcionam como atalhos de teclado para a efetivação da ação descrita em alternativa a clicar no link, ou mesmo à temporização.</p>
+	</fieldset>
+</body>
+</html>
